@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civil Service Exam Pretest 2 - Analytical Ability</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      line-height: 1.6;
+      background: #f8f9fa;
+    }
+    h1, h2, h3 {
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f1f1f1;
+      border-radius: 8px;
+    }
+    .question strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-left: 20px;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result, .explanation {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .result {
+      background: #e2f0d9;
+    }
+    .explanation {
+      background: #fff3cd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PRETEST</h1>
+    <h2>CIVIL SERVICE EXAM PRETEST 2</h2>
+    <h3>SECTION 2: ANALYTICAL ABILITY - PART 4: IDENTIFYING ASSUMPTIONS</h3>
+    <p><strong>Created by:</strong> CSE Learning Essentials</p>
+    <p><strong>Passing Score:</strong> 8</p>
+    <hr>
+    <p><strong>Directions:</strong> Each item in this section consists of a statement or a passage followed by several assumptions. Determine the best assumption that can be logically made from the given statement or passage.</p>
+
+    <form id="quizForm"></form>
+
+    <button type="button" onclick="checkAnswers()">Submit Answers</button>
+    <div id="score"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "The city government has launched a free online health consultation platform so that residents can seek medical advice without visiting clinics in person.",
+        options: [
+          "Only I and II are implicit",
+          "Only II and III are implicit",
+          "Only I and III are implicit",
+          "Only I and IV are implicit",
+          "None of these"
+        ],
+        answer: 0,
+        explanation: "I is implicit because the statement suggests the platform addresses difficulty in visiting clinics. II is implicit since the purpose is to improve access via online means. III is not necessarily implicit — willingness is not stated or assumed. IV is too strong — the statement doesn’t claim online is equally effective in all cases."
+      },
+      {
+        q: "The government launched a digital skills training program so that unemployed workers can gain competencies needed for new job opportunities.",
+        options: [
+          "Only I and II are implicit",
+          "Only II and III are implicit",
+          "Only I and III are implicit",
+          "Only III and IV are implicit",
+          "None of these"
+        ],
+        answer: 0,
+        explanation: "I is implicit because the training is meant to fill a skills gap. II is implicit since the purpose is to align workers with modern job demands. III is not implicit — willingness is not guaranteed by the statement. IV is not implicit — skills increase chances but don’t guarantee employment."
+      },
+      {
+        q: "\"Quit smoking today — it is never too late to protect your health.\" — A public health campaign.",
+        options: [
+          "Only I and II are implicit",
+          "Only II and III are implicit",
+          "Only I and III are implicit",
+          "All are implicit",
+          "None of these"
+        ],
+        answer: 3,
+        explanation: "I is implicit because the campaign is urging smokers to quit, implying the problem persists. II is implicit since the campaign assumes awareness can change behavior. III is implicit because the statement stresses it’s “never too late,” meaning benefits apply even later in life."
+      },
+      {
+        q: "Expanding renewable energy projects in the Philippines is the best way to reduce dependence on imported fossil fuels, as it will provide cleaner and more sustainable sources of power.",
+        options: [
+          "Filipinos are willing to adopt renewable energy if it becomes reliable and accessible.",
+          "Imported fossil fuels are the only major source of energy in the Philippines today.",
+          "Only renewable energy can solve the country’s energy supply problems.",
+          "Power shortages are caused mainly by mismanagement and corruption.",
+          "Expanding renewable energy projects is more effective than relying on additional fossil fuel imports."
+        ],
+        answer: 4,
+        explanation: "A may be true but isn’t directly assumed by the statement. B is a false dichotomy — fossil fuels aren’t the only source of energy. C is an overgeneralization — renewables help but aren’t the only solution. D is a red herring — mismanagement isn’t the focus of the statement. E follows because the statement claims renewables are the best alternative to imports."
+      },
+      {
+        q: "Investing in more public hospitals will improve healthcare access because it will allow more people to receive medical treatment close to their communities.",
+        options: [
+          "All patients will choose to go to public hospitals instead of private ones.",
+          "Healthcare access is currently limited because there are not enough public hospitals.",
+          "Building hospitals automatically guarantees better health outcomes for everyone.",
+          "The government can build more hospitals without affecting other budget priorities.",
+          "The only way to improve healthcare access is by constructing new hospitals."
+        ],
+        answer: 1,
+        explanation: "A is an overgeneralization — some patients still prefer private hospitals. B follows because the statement assumes access is limited due to insufficient facilities. C is a false cause fallacy — hospitals help, but outcomes depend on other factors too (doctors, medicines, equipment). D is an unsupported assumption — nothing about budget trade-offs is stated. E is a false dichotomy — there are other ways to improve healthcare access, like mobile clinics or telemedicine."
+      },
+      {
+        q: "Si Marco ay laging nagcha-charge ng kanyang cellphone bago matulog upang masigurong magagamit niya ito nang buo sa buong maghapon.",
+        options: [
+          "Mahalaga kay Marco na palaging may kuryente ang kanyang cellphone.",
+          "Mahalaga kay Marco na hindi maubusan ng load ang kanyang cellphone.",
+          "Mahalaga kay Marco na makagamit ng cellphone kahit walang signal.",
+          "Mahalaga kay Marco na may sapat na baterya ang kanyang cellphone sa maghapon.",
+          "Mahalaga kay Marco na bumili ng bagong cellphone kapag naubos ang baterya."
+        ],
+        answer: 3,
+        explanation: "A – malapit pero masyadong pangkalahatan; hindi lang tungkol sa pagkakaroon ng kuryente kundi sa buong araw na paggamit. B – maling ugnayan; hindi tungkol sa load kundi sa baterya. C – maling ugnayan; walang nabanggit tungkol sa signal. D – tumutugma sa pahayag; kaya siya nagcha-charge bago matulog ay upang may sapat na baterya sa buong maghapon. E – maling hinuha; hindi binanggit ang pagbili ng bagong cellphone."
+      },
+      {
+        q: "Si Leo ay laging gumigising nang maaga upang makaiwas sa mabigat na trapiko papasok sa trabaho.",
+        options: [
+          "Mahalaga kay Leo na makarating sa trabaho nang hindi nahuhuli.",
+          "Mahalaga kay Leo na hindi masayang ang oras niya sa biyahe.",
+          "Mahalaga kay Leo na makapagpahinga muna sa opisina bago magsimula ang trabaho.",
+          "Mahalaga kay Leo na makaiwas sa pakikipagsiksikan sa mga pasahero.",
+          "Mahalaga kay Leo na hindi siya pagalitan ng kanyang mga katrabaho."
+        ],
+        answer: 0,
+        explanation: "A – ang pangunahing dahilan ng maagang paggising ay upang hindi mahuli, kaya ito ang pinaka-tumpak na pagpapalagay. B – malapit, pero hindi direktang ipinapahiwatig sa pahayag; nakatuon ito sa trapiko at hindi lang sa oras. C – walang binanggit tungkol sa pagpapahinga bago magtrabaho. D – posibleng benepisyo pero hindi malinaw na ipinahihiwatig sa pahayag. E – walang binanggit tungkol sa mga katrabaho."
+      },
+      {
+        q: "Si Liza ay laging sumasali sa mga patimpalak sa pagkanta dahil naniniwala siyang ang kanyang boses ay isang natatanging talento.",
+        options: [
+          "Mahalaga kay Liza na patunayan sa sarili na magaling siyang mang-aawit.",
+          "Mahalaga kay Liza na makilala at hangaan ng ibang tao ang kanyang boses.",
+          "Mahalaga kay Liza na magkaroon ng pagkakataong manalo ng premyo.",
+          "Mahalaga kay Liza na maipakita at mahasa ang kanyang talento sa pagkanta.",
+          "Mahalaga kay Liza na laging magtanghal kahit walang kompetisyon."
+        ],
+        answer: 3,
+        explanation: "A – hindi malinaw na ipinakita sa pahayag. B – posibleng totoo, ngunit hindi tahasang ipinahihiwatig sa pahayag. C – walang binanggit tungkol sa premyo. D – direktang ipinapahiwatig dahil sumasali siya sa mga patimpalak upang ipakita at i-develop ang kanyang talento. E – hindi rin ipinahiwatig dahil ang binanggit ay tungkol lang sa mga patimpalak."
+      },
+      {
+        q: "Itinaas ng pamahalaan ang buwis sa time deposit upang mapalaki ang kita ng gobyerno.",
+        options: [
+          "Mahalaga sa pamahalaan na sabay na itaas ang interes sa time deposit at savings deposit upang dumami ang mag-iipon.",
+          "Mahalaga sa pamahalaan na makalikom ng karagdagang kita mula sa interes ng time deposit.",
+          "Mahalaga sa pamahalaan na ipantay ang buwis sa time deposit, savings deposit, at current account.",
+          "Mahalaga sa pamahalaan na hikayatin ang mga tao na ilipat ang kanilang pera mula sa deposito papunta sa negosyo.",
+          "Mahalaga sa pamahalaan na bawasan ang pagbabayad ng buwis sa lahat ng uri ng bank deposit."
+        ],
+        answer: 1,
+        explanation: "A – mali, walang binanggit na tataas ang interes, lalo pa’t savings deposit ay hindi kasama. B – tama, dahil ito mismo ang lohikal na pagpapalagay batay sa pahayag. C – mali, dahil hindi sinabi na lahat ng account ay ipapantay sa buwis. D – mali, dahil hindi binanggit ang negosyo bilang alternatibo. E – mali, kabaligtaran ng pahayag (pagtaas, hindi pagbawas)."
+      },
+      {
+        q: "Naglagay ng mga CCTV camera sa mga pampublikong lugar upang makatulong sa pagpapanatili ng kaayusan at kaligtasan ng mga mamamayan.",
+        options: [
+          "Mahalaga sa pamahalaan na maiwasan ang mga krimen sa pamamagitan ng surveillance.",
+          "Mahalaga sa pamahalaan na magkaroon ng ebidensiya kapag may naganap na insidente.",
+          "Mahalaga sa pamahalaan na bantayan ang bawat kilos ng lahat ng tao.",
+          "Mahalaga sa pamahalaan na palitan ang trabaho ng mga pulis gamit ang CCTV.",
+          "Mahalaga sa pamahalaan na dagdagan ang koleksyon ng buwis para ipambili ng mas maraming CCTV."
+        ],
+        answer: 0,
+        explanation: "A – direktang ipinahihiwatig dahil CCTV ay inilagay para makatulong sa kaayusan at kaligtasan. B – posibleng tama pero hindi tahasang ipinahayag sa pahayag. C – mali dahil hindi layunin ang total surveillance ng lahat. D – mali dahil hindi CCTV ang papalit sa pulisya. E – wala ring binanggit tungkol sa buwis."
+      }
+    ];
+
+    const form = document.getElementById("quizForm");
+
+    questions.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      div.innerHTML = `<strong>Q${index + 1}.</strong> ${item.q}`;
+      item.options.forEach((opt, i) => {
+        div.innerHTML += `
+          <label>
+            <input type="radio" name="q${index}" value="${i}">
+            ${String.fromCharCode(65+i)}) ${opt}
+          </label>
+        `;
+      });
+      form.appendChild(div);
+    });
+
+    function checkAnswers() {
+      let score = 0;
+      const resultsDiv = document.getElementById("score");
+      resultsDiv.innerHTML = "";
+
+      questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const div = document.createElement("div");
+
+        if (selected && parseInt(selected.value) === item.answer) {
+          score++;
+          div.className = "result";
+          div.innerHTML = `<strong>Q${index + 1}:</strong> Correct! ✅ <br> <em>${item.explanation}</em>`;
+        } else {
+          div.className = "explanation";
+          div.innerHTML = `<strong>Q${index + 1}:</strong> Incorrect ❌ <br> Correct Answer: ${String.fromCharCode(65+item.answer)}) ${item.options[item.answer]} <br><em>${item.explanation}</em>`;
+        }
+        resultsDiv.appendChild(div);
+      });
+
+      resultsDiv.innerHTML = `<h3>Your Score: ${score} / ${questions.length}</h3>` + resultsDiv.innerHTML;
+      if (score >= 8) {
+        resultsDiv.innerHTML += `<p><strong>Result:</strong> PASSED 🎉</p>`;
+      } else {
+        resultsDiv.innerHTML += `<p><strong>Result:</strong> FAILED ❌</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
